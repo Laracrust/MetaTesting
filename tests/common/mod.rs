@@ -90,3 +90,65 @@ pub fn configure() -> ApplicationBuilder {
 pub fn create() -> Application {
     configure().create()
 }
+
+/// A rule that accepts even whole numbers and skips a missing field.
+pub struct EvenRule;
+
+impl laravel::validation::ValidationRule for EvenRule {
+    /// Rejects a value that is not an even whole number.
+    async fn validate(
+        &self,
+        field: &laravel::validation::Field<'_>,
+    ) -> Result<(), laravel::validation::RuleError> {
+        let number = field
+            .value
+            .and_then(|value| value.as_number())
+            .and_then(|number| number.as_i64());
+
+        match number {
+            Some(number) if number % 2 == 0 => Ok(()),
+            _ => Err(field.reject("Must be even.")),
+        }
+    }
+}
+
+/// A rule that also runs for a missing field, and rejects it.
+pub struct RequiredRule;
+
+impl laravel::validation::ValidationRule for RequiredRule {
+    /// Rejects a missing field.
+    async fn validate(
+        &self,
+        field: &laravel::validation::Field<'_>,
+    ) -> Result<(), laravel::validation::RuleError> {
+        match field.value {
+            Some(_) => Ok(()),
+            None => Err(field.reject("Is required.")),
+        }
+    }
+
+    /// Makes the rule run for a missing field.
+    fn implicit(&self) -> bool {
+        true
+    }
+}
+
+/// A middleware that adds the `x-fixture` response header.
+#[derive(Clone)]
+pub struct HeaderMiddleware;
+
+impl laravel::http::Middleware for HeaderMiddleware {
+    /// Runs the rest of the application, then adds the header to its response.
+    async fn handle(
+        &self,
+        request: laravel::http::Request,
+        next: laravel::http::Next,
+    ) -> laravel::Result<laravel::http::Response> {
+        let mut response = next.run(request).await;
+        response
+            .headers_mut()
+            .insert("x-fixture", laravel::http::HeaderValue::from_static("1"));
+
+        Ok(response)
+    }
+}
