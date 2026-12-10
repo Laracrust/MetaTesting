@@ -22,6 +22,10 @@
 //! # }
 //! ```
 
+pub mod middleware;
 pub mod provider;
+pub mod validation;
 
+pub use middleware::HostsMiddleware;
 pub use provider::ProviderAssertions;
+pub use validation::{PendingRule, rule};
