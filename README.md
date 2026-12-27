@@ -26,7 +26,7 @@ Your support allows me to keep this package free, up-to-date and maintainable. A
 ## Requirements
 
 * Rust 1.99 or later (edition 2024)
-* Laravel Rust 0.3 (`laravel-rust`)
+* Laravel Rust 0.7 (`laravel-rust`)
 
 ## Installation
 
@@ -163,7 +163,7 @@ The middleware must implement `IntoMiddleware`, `Clone` and `'static`, because t
 | Service provider: `InteractsWithServiceProvider` trait, `assertHasServices()`, `assertHasSingletons()` | `ProviderAssertions` extension trait with `assert_has_provider`, `assert_has_service`, `assert_has_route`, `assert_has_config`, `assert_has_command`, `assert_has_scheduled`, `assert_has_view`, `assert_has_migration` | Rust tests have no base class to inherit from; the helpers are a trait and free functions. Container introspection is limited to resolving the type |
 | Service provider: `assertHasAlias()`, `assertHasDriver()` | Omitted | No aliases or manager drivers in the framework |
 | Service provider: `assertConfigMerged()` | `assert_has_config::<S>()` | Config is a typed section, not a merged file |
-| Service provider: `assertPublishes()`, `assertPublishesMigrations()`, `assertHasTranslations()`, `assertHasBladeComponent()`, `assertHasBladeDirectives()`, `assertHasValidationRules()` | Omitted | No `vendor:publish`, no translation module, no Blade, no named rule registry; none has a public accessor |
+| Service provider: `assertPublishes()`, `assertPublishesMigrations()`, `assertHasTranslations()`, `assertHasBladeComponent()`, `assertHasBladeDirectives()`, `assertHasValidationRules()` | Omitted | No `vendor:publish`, no Blade, no named rule registry; none has a public accessor. Translations exist since 0.5 (`app.translations`), but this crate has no assertion for them |
 | Service provider: `assertRouteByName()`, `assertRouteByUri()`, `assertRouteByAction()` | `assert_has_route(method, path)` | Routes are matched by method and path; there is no public accessor for names or actions |
 | Service provider: macros, middleware aliases and middleware groups assertions | Omitted | Not in the framework, or no accessor |
 | Services: `swap`-style and resolve helpers | Omitted | `app.resolve::<T>()` and `app.swap` already exist in the framework test API |
