@@ -26,7 +26,7 @@ Your support allows me to keep this package free, up-to-date and maintainable. A
 ## Requirements
 
 * Rust 1.99 or later (edition 2024)
-* Laravel Rust 0.3 (`laravel-rust`)
+* Laravel Rust 0.7 (`laravel-rust`)
 
 ## Installation
 
